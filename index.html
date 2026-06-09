@@ -1,16 +1,455 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-default>Vite + React + TS</title>
-    <meta property="og:image" content="https://bolt.new/static/og_default.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ГАЗМАСТЕР — газовое оборудование в Петрозаводске</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#E8420A;
+  --orange-light:#FF6B35;
+  --orange-pale:#FFF0EA;
+  --warm:#FDF8F4;
+  --warm2:#F5EDE4;
+  --warm3:#EDD9C8;
+  --text:#2A1F1A;
+  --text2:#6B5144;
+  --text3:#9E7E6E;
+  --white:#FFFFFF;
+  --gold:#D4880A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--text);font-family:'Nunito',sans-serif;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.875rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,66,10,0.1);box-shadow:0 2px 20px rgba(0,0,0,0.06)}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--text);letter-spacing:.02em}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.875rem;font-weight:400;transition:color .2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-phone{font-family:'Playfair Display',serif;font-size:1rem;color:var(--orange);font-weight:600}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding-top:60px;overflow:hidden}
+.hero-left{padding:5rem 3rem 5rem 5rem;background:var(--warm)}
+.hero-right{background:var(--orange);height:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-right::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(255,255,255,0.06);top:-100px;right:-150px}
+.hero-right::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.04);bottom:-80px;left:-80px}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--orange-pale);border:1px solid rgba(232,66,10,0.2);border-radius:2rem;padding:.375rem 1rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:1.5rem;font-weight:600}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,4vw,3.75rem);line-height:1.15;color:var(--text);margin-bottom:1.25rem;font-weight:600}
+h1 em{color:var(--orange);font-style:normal}
+.hero-sub{font-size:1rem;color:var(--text2);font-weight:300;line-height:1.8;max-width:440px;margin-bottom:2rem}
+.hero-cta{display:flex;gap:.875rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--orange);color:var(--white);padding:.875rem 1.75rem;border-radius:.375rem;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-family:'Nunito',sans-serif}
+.btn-primary:hover{background:var(--orange-light);transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,66,10,0.3)}
+.btn-outline{display:inline-flex;align-items:center;gap:.5rem;border:1.5px solid var(--orange);color:var(--orange);padding:.875rem 1.75rem;border-radius:.375rem;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .2s;background:transparent}
+.btn-outline:hover{background:var(--orange-pale)}
+.hero-trust{display:flex;gap:1.5rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--text3)}
+.trust-item strong{color:var(--text2);font-weight:600}
+.hero-card{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:1rem;padding:2rem;color:var(--white);position:relative;z-index:2;margin:2rem;max-width:320px;backdrop-filter:blur(4px)}
+.hero-card-title{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1rem;line-height:1.3}
+.hero-feature{display:flex;align-items:center;gap:.75rem;margin-bottom:.875rem;font-size:.85rem;opacity:.9}
+.hero-feature-icon{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.hero-stat{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.15)}
+.stat-item{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:600}
+.stat-label{font-size:.7rem;opacity:.7;margin-top:.125rem}
+
+/* SEGMENTS */
+.segments{background:var(--warm);padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:.5rem;font-weight:600}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--text);margin-bottom:.875rem;font-weight:600}
+.section-sub{color:var(--text2);font-weight:300;font-size:1rem;line-height:1.8;max-width:520px}
+.seg-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+.seg-card{background:var(--white);border:1.5px solid var(--warm3);border-radius:1rem;padding:2.25rem;transition:all .3s;position:relative;overflow:hidden}
+.seg-card:hover{border-color:var(--orange);box-shadow:0 8px 32px rgba(232,66,10,0.1);transform:translateY(-4px)}
+.seg-card.retail::after{content:'Розница';position:absolute;top:1.25rem;right:1.25rem;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:var(--orange-pale);color:var(--orange);padding:.25rem .75rem;border-radius:2rem;font-weight:600}
+.seg-card.wholesale::after{content:'Опт';position:absolute;top:1.25rem;right:1.25rem;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:#FFF8E6;color:var(--gold);padding:.25rem .75rem;border-radius:2rem;font-weight:600}
+.seg-icon{font-size:2.25rem;margin-bottom:1.25rem}
+.seg-card h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text);margin-bottom:.75rem;font-weight:600}
+.seg-card p{color:var(--text2);font-weight:300;font-size:.9rem;line-height:1.75;margin-bottom:1.5rem}
+.seg-features{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.seg-features li{font-size:.85rem;color:var(--text2);display:flex;align-items:center;gap:.625rem}
+.seg-features li::before{content:'✓';color:var(--orange);font-weight:700;flex-shrink:0}
+
+/* CATALOG */
+.catalog{padding:5rem 2rem}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:3rem}
+.cat-card{background:var(--white);border:1.5px solid var(--warm3);border-radius:.875rem;padding:1.75rem;transition:all .3s}
+.cat-card:hover{border-color:var(--orange);box-shadow:0 6px 24px rgba(232,66,10,0.08);transform:translateY(-3px)}
+.cat-brand{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);margin-bottom:.375rem;font-weight:700}
+.cat-name{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.cat-desc{font-size:.82rem;color:var(--text2);font-weight:300;line-height:1.65;margin-bottom:1rem}
+.cat-badges{display:flex;flex-wrap:wrap;gap:.375rem}
+.cat-badge{font-size:.7rem;padding:.2rem .625rem;border-radius:.25rem;background:var(--warm2);color:var(--text2);font-weight:500}
+
+/* BOT */
+.bot-section{background:var(--warm);padding:5rem 2rem}
+.bot-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.bot-phone{background:var(--white);border:1.5px solid var(--warm3);border-radius:1.5rem;padding:1.25rem;max-width:280px;box-shadow:0 8px 32px rgba(0,0,0,0.08)}
+.bot-header{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;border-bottom:1px solid var(--warm2);margin-bottom:1rem}
+.bot-avatar{width:38px;height:38px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.bot-name{font-size:.875rem;font-weight:600;color:var(--text)}
+.bot-status{font-size:.7rem;color:#22C55E}
+.msg{border-radius:.75rem;padding:.625rem .875rem;font-size:.78rem;line-height:1.55;margin-bottom:.5rem;max-width:85%}
+.msg-bot{background:var(--warm2);color:var(--text)}
+.msg-user{background:var(--orange);color:var(--white);margin-left:auto;text-align:right}
+.bot-btns{display:grid;grid-template-columns:1fr 1fr;gap:.375rem;margin-top:.875rem}
+.bot-btn{background:var(--warm);border:1px solid var(--warm3);border-radius:.375rem;padding:.5rem .375rem;font-size:.7rem;color:var(--text2);text-align:center;font-weight:500}
+
+/* WHY */
+.why{padding:5rem 2rem}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.why-item{background:var(--warm);border-radius:.875rem;padding:1.75rem;transition:all .3s;border:1.5px solid transparent}
+.why-item:hover{border-color:var(--orange);background:var(--orange-pale)}
+.why-icon{font-size:2rem;margin-bottom:1rem}
+.why-item h4{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.why-item p{font-size:.85rem;color:var(--text2);font-weight:300;line-height:1.7}
+
+/* CONTACTS */
+.contacts{background:var(--warm);padding:5rem 2rem}
+.contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;align-items:start}
+.contact-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem}
+.contact-icon{width:46px;height:46px;border-radius:.5rem;background:var(--orange-pale);border:1px solid rgba(232,66,10,0.2);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+.contact-label{font-size:.7rem;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem;font-weight:600}
+.contact-value{font-size:1rem;font-weight:600;color:var(--text)}
+.contact-sub{font-size:.8rem;color:var(--text3);margin-top:.125rem}
+.form-card{background:var(--white);border:1.5px solid var(--warm3);border-radius:1rem;padding:2rem;box-shadow:0 4px 24px rgba(0,0,0,0.06)}
+.form-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text);margin-bottom:.375rem;font-weight:600}
+.form-sub{font-size:.85rem;color:var(--text2);margin-bottom:1.5rem;font-weight:300}
+.form-group{margin-bottom:.875rem}
+.form-group label{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.375rem;font-weight:600}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--warm);border:1.5px solid var(--warm3);border-radius:.375rem;padding:.75rem 1rem;color:var(--text);font-family:'Nunito',sans-serif;font-size:.875rem;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--orange)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-submit{width:100%;background:var(--orange);color:var(--white);border:none;padding:1rem;border-radius:.375rem;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;margin-top:.5rem}
+.form-submit:hover{background:var(--orange-light);transform:translateY(-1px)}
+.form-success{display:none;text-align:center;padding:2rem;color:var(--orange)}
+
+footer{background:var(--text);color:rgba(255,255,255,0.7);padding:2rem;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--white);margin-bottom:.5rem}
+.footer-logo span{color:var(--orange-light)}
+
+.chat-widget{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200}
+.chat-btn{width:58px;height:58px;border-radius:50%;background:var(--orange);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(232,66,10,0.35);transition:transform .2s;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.chat-btn:hover{transform:scale(1.1)!important;animation:none}
+.chat-popup{display:none;position:absolute;bottom:72px;right:0;width:290px;background:var(--white);border:1.5px solid var(--warm3);border-radius:1rem;padding:1.25rem;box-shadow:0 8px 40px rgba(0,0,0,0.12)}
+.chat-popup.open{display:block}
+.chat-popup-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.875rem}
+.chat-popup-avatar{width:42px;height:42px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.chat-popup-title{font-size:.9rem;font-weight:600;color:var(--text)}
+.chat-popup-sub{font-size:.72rem;color:#22C55E;font-weight:500}
+.chat-popup p{font-size:.82rem;color:var(--text2);line-height:1.6;margin-bottom:.875rem}
+.chat-popup-btns{display:flex;flex-direction:column;gap:.5rem}
+.chat-popup-btn{display:block;text-align:center;padding:.625rem;border-radius:.375rem;font-size:.82rem;font-weight:600;text-decoration:none;transition:all .2s}
+.chat-tg{background:var(--orange);color:var(--white)}
+.chat-tg:hover{background:var(--orange-light)}
+.chat-vk{background:#F4F6FB;color:#2D5FBE;border:1px solid #D0D8F0}
+.chat-vk:hover{background:#E8EEF8}
+
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}.hero-right{min-height:50vh}
+  nav .nav-links{display:none}
+  .seg-grid,.why-grid,.contacts-grid,.bot-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Газ<span>Мастер</span></div>
+  <ul class="nav-links">
+    <li><a href="#catalog">Каталог</a></li>
+    <li><a href="#segments">Опт и розница</a></li>
+    <li><a href="#why">О нас</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <div class="nav-phone">+7 902 771 90 17</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left fade-in">
+    <div class="hero-badge">📍 ул. Первомайский, 18 · Петрозаводск</div>
+    <h1>Газовое<br>оборудование<br><em>оптом и в розницу</em></h1>
+    <p class="hero-sub">Котлы, колонки, бойлеры от BAXI, Ariston, Protherm. Консультация, подбор по площади, доставка по Карелии.</p>
+    <div class="hero-cta">
+      <a href="#contacts" class="btn-primary">Получить консультацию</a>
+      <a href="#catalog" class="btn-outline">Смотреть каталог →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">🔥 <strong>BAXI</strong> официальный дилер</div>
+      <div class="trust-item">🚚 Доставка <strong>по Карелии</strong></div>
+      <div class="trust-item">🤖 AI-бот <strong>24/7</strong></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card fade-in">
+      <div class="hero-card-title">Подберём котёл под ваш дом</div>
+      <div class="hero-feature">
+        <div class="hero-feature-icon">📐</div>
+        <div>Расчёт мощности по площади</div>
+      </div>
+      <div class="hero-feature">
+        <div class="hero-feature-icon">💰</div>
+        <div>Подбор по бюджету</div>
+      </div>
+      <div class="hero-feature">
+        <div class="hero-feature-icon">🏠</div>
+        <div>Для квартиры и частного дома</div>
+      </div>
+      <div class="hero-feature">
+        <div class="hero-feature-icon">🤖</div>
+        <div>AI-консультант в Telegram и VK</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-item"><div class="stat-num">100+</div><div class="stat-label">моделей в наличии</div></div>
+        <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">поддержка бота</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="segments" id="segments">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Направления</div>
+      <div class="section-title">Розница и опт</div>
+      <p class="section-sub">Работаем с частными покупателями и бизнесом — строительными компаниями, монтажниками, управляющими компаниями.</p>
+    </div>
+    <div class="seg-grid fade-in">
+      <div class="seg-card retail">
+        <div class="seg-icon">🏠</div>
+        <h3>Розничный магазин</h3>
+        <p>Для частных покупателей. Помогаем подобрать оборудование, объясняем разницу между моделями, консультируем по установке.</p>
+        <ul class="seg-features">
+          <li>Котлы для квартир и домов</li>
+          <li>Газовые колонки и водонагреватели</li>
+          <li>Бойлеры и накопители</li>
+          <li>Консультация по мощности</li>
+          <li>Гарантийное обслуживание</li>
+        </ul>
+      </div>
+      <div class="seg-card wholesale">
+        <div class="seg-icon">🏭</div>
+        <h3>Оптовый склад</h3>
+        <p>Для строительных компаний, монтажников и перепродавцов. Широкий ассортимент, оптовые цены, работа с юрлицами.</p>
+        <ul class="seg-features">
+          <li>Оптовые цены от объёма</li>
+          <li>Резервирование под заказ</li>
+          <li>Доставка по Карелии</li>
+          <li>Договор, счёт, НДС</li>
+          <li>Персональный менеджер</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Ассортимент</div>
+      <div class="section-title">Популярные позиции</div>
+      <p class="section-sub">Всегда в наличии. Спросите AI-консультанта — подберём под вашу площадь и бюджет.</p>
+    </div>
+    <div class="catalog-grid fade-in">
+      <div class="cat-card">
+        <div class="cat-brand">BAXI</div>
+        <div class="cat-name">ECO 4S / ECO NOVA / ECO HOME</div>
+        <div class="cat-desc">Настенные двухконтурные котлы. Отопление + горячая вода. Турбированные — можно устанавливать в квартиру.</div>
+        <div class="cat-badges"><span class="cat-badge">10–31 кВт</span><span class="cat-badge">до 310 м²</span><span class="cat-badge">розница</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-brand">BAXI</div>
+        <div class="cat-name">LUNA 3 / LUNA DUO-TEC</div>
+        <div class="cat-desc">Конденсационные котлы с КПД до 109%. Экономия газа до 30% по сравнению с обычными котлами.</div>
+        <div class="cat-badges"><span class="cat-badge">24–60 кВт</span><span class="cat-badge">конденсация</span><span class="cat-badge">премиум</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-brand">ARISTON</div>
+        <div class="cat-name">CLAS XS / ARGIS C</div>
+        <div class="cat-desc">Итальянские настенные котлы. Компактный размер, надёжная работа, двухконтурные.</div>
+        <div class="cat-badges"><span class="cat-badge">18–24 кВт</span><span class="cat-badge">Италия</span><span class="cat-badge">розница</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-brand">BAXI · ARISTON</div>
+        <div class="cat-name">Газовые колонки SIG-2 / FAST</div>
+        <div class="cat-desc">Проточные водонагреватели с электронным управлением и дисплеем. 10–14 л/мин.</div>
+        <div class="cat-badges"><span class="cat-badge">10–14 л/мин</span><span class="cat-badge">дисплей</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-brand">BAXI</div>
+        <div class="cat-name">Electric Ampera 9/12/14</div>
+        <div class="cat-desc">Электрокотлы для домов без газопровода. Не нужен дымоход, простая установка.</div>
+        <div class="cat-badges"><span class="cat-badge">9–14 кВт</span><span class="cat-badge">без газа</span><span class="cat-badge">дача</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-brand">BAXI · ARISTON</div>
+        <div class="cat-name">Бойлеры UBT 80/160 · ABS VLS</div>
+        <div class="cat-desc">Накопительные бойлеры 80–160 л. Нержавеющий бак, горячая вода для всей семьи.</div>
+        <div class="cat-badges"><span class="cat-badge">80–160 л</span><span class="cat-badge">нержавейка</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bot-section">
+  <div class="container">
+    <div class="bot-inner fade-in">
+      <div>
+        <div class="section-label">AI-консультант</div>
+        <div class="section-title">Ответит на любой вопрос 24/7</div>
+        <p style="color:var(--text2);font-weight:300;font-size:.95rem;line-height:1.8;margin:1rem 0 2rem">Не знаете какой котёл выбрать? Наш AI-бот подберёт оборудование по площади вашего дома, сравнит модели и уточнит наличие — в любое время суток. Доступен в Telegram и ВКонтакте.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="https://t.me/KarelGazBot" class="btn-primary" target="_blank">Telegram-бот →</a>
+          <a href="https://vk.com/id539171712" class="btn-outline" target="_blank">Написать в VK →</a>
+        </div>
+      </div>
+      <div>
+        <div class="bot-phone">
+          <div class="bot-header">
+            <div class="bot-avatar">🔥</div>
+            <div><div class="bot-name">ГазМастер · AI-бот</div><div class="bot-status">● онлайн</div></div>
+          </div>
+          <div class="msg msg-user">Какой котёл на 120 кв.м?</div>
+          <div class="msg msg-bot">Для 120 м² хватит 14 кВт. Рекомендую BAXI ECO NOVA 14F — турбированный, подойдёт для квартиры.</div>
+          <div class="msg msg-user">А конденсационный есть?</div>
+          <div class="msg msg-bot">Да! BAXI LUNA 3 240Fi — экономит газ до 30%. Есть в наличии на складе.</div>
+          <div class="bot-btns">
+            <div class="bot-btn">🔥 Подобрать котёл</div>
+            <div class="bot-btn">💧 Колонки</div>
+            <div class="bot-btn">🛢 Бойлеры</div>
+            <div class="bot-btn">📞 Менеджер</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Почему мы</div>
+      <div class="section-title">ГазМастер — это надёжно</div>
+    </div>
+    <div class="why-grid fade-in">
+      <div class="why-item">
+        <div class="why-icon">🏆</div>
+        <h4>Официальный дилер BAXI</h4>
+        <p>Оригинальное оборудование с завода, официальная гарантия производителя.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📦</div>
+        <h4>Склад в Петрозаводске</h4>
+        <p>Большой ассортимент в наличии. Оптовые заказы отгружаем день в день.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🎯</div>
+        <h4>Консультация и подбор</h4>
+        <p>Рассчитаем мощность котла и подберём комплект под ваши задачи.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📋</div>
+        <h4>Работаем с юрлицами</h4>
+        <p>Договор, счёт, накладная, НДС. Персональные условия для строителей.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔧</div>
+        <h4>Гарантия и сервис</h4>
+        <p>Гарантийное обслуживание и оригинальные запчасти всегда в наличии.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🤖</div>
+        <h4>AI-консультант 24/7</h4>
+        <p>Бот в Telegram и VK ответит на вопросы даже ночью и в выходные.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Связаться</div>
+      <div class="section-title">Контакты</div>
+    </div>
+    <div class="contacts-grid fade-in">
+      <div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-label">Адрес</div><div class="contact-value">ул. Первомайский, д. 18</div><div class="contact-sub">г. Петрозаводск, Карелия</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-label">Телефон</div><div class="contact-value">+7 902 771 90 17</div><div class="contact-sub">Готовы ответить на ваши вопросы</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💙</div>
+          <div><div class="contact-label">ВКонтакте</div><div class="contact-value"><a href="https://vk.com/id539171712" target="_blank" style="color:var(--orange);text-decoration:none">Петрозаводск Газмастер</a></div><div class="contact-sub">Пишите в сообщения — ответим быстро</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🤖</div>
+          <div><div class="contact-label">AI-бот 24/7</div><div class="contact-value">@KarelGazBot</div><div class="contact-sub">Ответит мгновенно в Telegram</div></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-title">Оставить заявку</div>
+        <div class="form-sub">Перезвоним в течение 30 минут в рабочее время</div>
+        <div id="form-body">
+          <div class="form-group"><label>Ваше имя</label><input type="text" placeholder="Иван Иванов"></div>
+          <div class="form-group"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+          <div class="form-group"><label>Тип клиента</label>
+            <select><option>Частное лицо (розница)</option><option>Организация (опт)</option><option>Строительная компания</option></select>
+          </div>
+          <div class="form-group"><label>Комментарий</label><textarea placeholder="Площадь помещения, бюджет, вопросы..."></textarea></div>
+          <button class="form-submit" onclick="submitForm()">Отправить заявку →</button>
+        </div>
+        <div class="form-success" id="form-success">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">✅</div>
+          <div style="font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:.5rem">Заявка отправлена!</div>
+          <div style="font-size:.875rem;color:var(--text2)">Перезвоним в течение 30 минут</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Газ<span>Мастер</span></div>
+  <p>г. Петрозаводск, ул. Первомайский, 18 · +7 902 771 90 17</p>
+  <p style="margin-top:.5rem;font-size:.75rem;opacity:.5">© 2026 ГазМастер. Газовое оборудование оптом и в розницу.</p>
+</footer>
+
+<div class="chat-widget">
+  <div class="chat-popup" id="chatPopup">
+    <div class="chat-popup-header">
+      <div class="chat-popup-avatar">🔥</div>
+      <div><div class="chat-popup-title">AI-консультант ГазМастер</div><div class="chat-popup-sub">● онлайн 24/7</div></div>
+    </div>
+    <p>Задайте вопрос по котлам и оборудованию — отвечу мгновенно!</p>
+    <div class="chat-popup-btns">
+      <a href="https://t.me/KarelGazBot" target="_blank" class="chat-popup-btn chat-tg">Написать в Telegram →</a>
+      <a href="https://vk.com/id539171712" target="_blank" class="chat-popup-btn chat-vk">Написать ВКонтакте →</a>
+    </div>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()" title="AI-консультант">🔥</button>
+</div>
+
+<script>
+function toggleChat(){document.getElementById('chatPopup').classList.toggle('open')}
+function submitForm(){document.getElementById('form-body').style.display='none';document.getElementById('form-success').style.display='block'}
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
 </html>
